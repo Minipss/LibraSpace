@@ -1,0 +1,44 @@
+
+> perpustakaan-digital-cloud@3.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: HTTP: register, login, dashboard, CRUD, logout, restart persist
+ok 1 - HTTP: register, login, dashboard, CRUD, logout, restart persist
+  ---
+  duration_ms: 604.745344
+  type: 'test'
+  ...
+# Subtest: Backend: environment variables control port, host, account file and cookies
+ok 2 - Backend: environment variables control port, host, account file and cookies
+  ---
+  duration_ms: 2.690761
+  type: 'test'
+  ...
+# Subtest: Frontend: build modes are explicit and public configuration excludes secrets
+ok 3 - Frontend: build modes are explicit and public configuration excludes secrets
+  ---
+  duration_ms: 1.675695
+  type: 'test'
+  ...
+# Subtest: Frontend demo: local data CRUD without network or real login
+ok 4 - Frontend demo: local data CRUD without network or real login
+  ---
+  duration_ms: 49.752114
+  type: 'test'
+  ...
+# Subtest: Frontend API mode: uses real fetch and never silently falls back to demo
+ok 5 - Frontend API mode: uses real fetch and never silently falls back to demo
+  ---
+  duration_ms: 1.418933
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 710.45616

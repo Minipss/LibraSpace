@@ -1,7 +1,12 @@
 /* Static demo adapter; real backend remains available locally. */
 (() => { 'use strict';
 const nativeFetch=window.fetch.bind(window);
-const backend=nativeFetch('/api/health',{cache:'no-store'}).then(async r=>r.ok&&(await r.json()).dataMode==='in-memory-json').catch(()=>false);
+const config = window.LIBRA_CONFIG;
+if (!config || !['api', 'demo'].includes(config.dataMode)) throw new Error('Konfigurasi frontend tidak valid. Jalankan npm run build atau npm start.');
+// Explicit deployment configuration: never fall back to demo if the real API fails.
+const backend = Promise.resolve(config.dataMode === 'api');
+document.documentElement.dataset.environment = config.environment;
+document.documentElement.dataset.dataMode = config.dataMode;
 const response=(status,data)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
 function todayISO() {
   const d = new Date();

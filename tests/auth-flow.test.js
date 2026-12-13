@@ -18,7 +18,7 @@ const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function startServer(port, file) {
   const child = spawn(process.execPath, ['server.js'], {
     cwd: path.join(__dirname, '..'),
-    env: { ...process.env, PORT: String(port), HOST: '127.0.0.1', ACCOUNTS_FILE: file },
+    env: { ...process.env, NODE_ENV: 'test', PORT: String(port), HOST: '127.0.0.1', ACCOUNTS_FILE: file, FORCE_SECURE_COOKIES: 'false' },
     stdio: ['ignore', 'pipe', 'pipe'],
   });
   let output = '';
@@ -56,7 +56,13 @@ test('HTTP: register, login, dashboard, CRUD, logout, restart persist', async ()
   });
   try {
     child = await startServer(port, accountsFile);
-    let r = await fetch(base + '/', { redirect: 'manual' });
+    let r = await fetch(base + '/config.js');
+    assert.equal(r.status, 200);
+    const js = await r.text();
+    assert.match(js, /"dataMode": "api"/);
+    assert.match(js, /"environment": "test"/);
+    assert.doesNotMatch(js, /accounts\.json/);
+    r = await fetch(base + '/', { redirect: 'manual' });
     assert.equal(r.status, 302);
     assert.equal(r.headers.get('location'), '/login.html');
     r = await fetch(base + '/index.html', { redirect: 'manual' });

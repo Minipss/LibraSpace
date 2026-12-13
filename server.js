@@ -10,10 +10,11 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const { URL } = require('node:url');
+const { backendConfig, frontendConfig, renderFrontendConfig } = require('./config');
+const settings = backendConfig();
 const auth = require('./auth-store');
 
-const PORT = Number(process.env.PORT || 3000);
-const HOST = process.env.HOST || '127.0.0.1';
+const { port: PORT, host: HOST } = settings;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
 function todayISO() {
@@ -347,6 +348,11 @@ async function apiHandler(req, res, pathname) {
 
 function staticHandler(req, res, pathname) {
   if (req.method !== 'GET' && req.method !== 'HEAD') throw new HttpError(405, 'Metode HTTP tidak didukung.');
+  // The real server always provides explicit same-origin API mode.
+  if (pathname === '/config.js') {
+    res.writeHead(200, { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    return res.end(req.method === 'HEAD' ? undefined : renderFrontendConfig(frontendConfig(process.env, 'server')));
+  }
   const user = auth.getCurrentUser(req);
   // Halaman utama dan halaman login diarahkan sesuai status sesi.
   if (pathname === '/') return redirect(res, user ? '/index.html' : '/login.html');
@@ -388,6 +394,7 @@ const server = http.createServer(async (req, res) => {
 });
 server.listen(PORT, HOST, () => {
   console.log('\n  PERPUSTAKAAN DIGITAL - SERVER AKTIF');
+  console.log(`  Environment: ${settings.environment} | Frontend: API mode`);
   console.log(`  Buka: http://${HOST}:${PORT}`);
   console.log('  Data buku: memori (reset saat restart); akun: file JSON persisten (hash scrypt).');
   console.log('  Tekan Ctrl+C untuk menghentikan server.\n');

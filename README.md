@@ -1,3 +1,9 @@
+# LibraSpace Studio - Twelve-Factor Final
+
+Versi terbaru menerapkan Codebase, Dependencies, dan Development Configuration untuk front-end dan back-end. Ikuti **[PANDUAN-TWELVE-FACTOR.md](PANDUAN-TWELVE-FACTOR.md)** untuk instalasi, pengujian, konfigurasi, GitHub, dan Vercel. Node.js >=22.9.0 diperlukan untuk scripts npm. Jalankan `npm ci`, `npm test`, lalu `npm start`. Panduan historis di bawah menggambarkan versi sebelumnya; jika berbeda, gunakan panduan Twelve-Factor.
+
+---
+
 # LIBRASPACE - PEMBARUAN AUTHENTIKASI MINGGU 10
 
 **Perubahan pada paket ini:** URL utama mengarahkan ke Login sebelum masuk. Register membuat akun pada backend Node.js dan menyimpannya sebagai hash scrypt pada berkas JSON lokal. Login memvalidasi password, memberi cookie sesi, dan Dashboard beserta endpoint data hanya bisa diakses selama sesi berlaku. Folder `public/wireframes` tetap tersedia sebagai rancangan statis tugas.

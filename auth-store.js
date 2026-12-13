@@ -5,7 +5,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-const ACCOUNTS_FILE = process.env.ACCOUNTS_FILE || path.join(__dirname, 'data', 'accounts.json');
+const settings = require('./config').backendConfig();
+const ACCOUNTS_FILE = settings.accountsFile;
 const SESSION_TTL = 8 * 60 * 60 * 1000; // 8 jam
 const REMEMBER_TTL = 7 * 24 * 60 * 60 * 1000; // 7 hari
 const sessions = new Map();
@@ -93,11 +94,11 @@ function invalidateSession(req) {
   if (token) sessions.delete(crypto.createHash('sha256').update(token).digest('hex'));
 }
 function sessionCookie(req, token, ttl) {
-  const secure = req.socket.encrypted || process.env.FORCE_SECURE_COOKIES === 'true';
+  const secure = req.socket.encrypted || settings.secureCookies;
   return `libraspace_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${Math.floor(ttl / 1000)}${secure ? '; Secure' : ''}`;
 }
 function clearCookie(req) {
-  const secure = req.socket.encrypted || process.env.FORCE_SECURE_COOKIES === 'true';
+  const secure = req.socket.encrypted || settings.secureCookies;
   return `libraspace_session=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0${secure ? '; Secure' : ''}`;
 }
 module.exports = { register, verify, createSession, getCurrentUser, invalidateSession, sessionCookie, clearCookie, ACCOUNTS_FILE };

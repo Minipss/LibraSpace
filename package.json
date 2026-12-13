@@ -1,16 +1,19 @@
 {
   "name": "perpustakaan-digital-cloud",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Frontend + backend REST API HTTP dengan registrasi/login dan penyimpanan akun lokal",
+  "description": "LibraSpace Studio | Twelve-Factor App: codebase, dependencies, configuration",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "test": "node --test tests/*.test.js"
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js",
+    "build": "node --env-file-if-exists=.env scripts/build-config.js",
+    "test": "node --test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.9.0"
   },
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "dependencies": {},
+  "devDependencies": {}
 }
