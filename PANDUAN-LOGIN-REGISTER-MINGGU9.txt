@@ -1,0 +1,28 @@
+LIBRASPACE - PANDUAN LOGIN & REGISTER (MINGGU 9-10, VERSI TERBARU)
+
+LANGKAH MENJALANKAN DI WINDOWS, TANPA .BAT:
+1. Ekstrak ZIP lalu buka folder Perpustakaan_Digital_AWS.
+2. Klik kolom alamat folder File Explorer, ketik cmd, tekan Enter.
+3. Jalankan: node server.js (Node.js 18+ harus terpasang).
+4. Buka Chrome: http://localhost:3000
+5. Klik Register dan isi nama, NIM / ID Anggota, email, password minimal 8 karakter berisi huruf dan angka.
+6. Setelah registrasi berhasil, login menggunakan email/password tersebut.
+7. Sekarang Dashboard, Koleksi Buku, Data Anggota dan Peminjaman dapat diakses.
+8. Klik Keluar di kanan atas untuk logout. Akses Dashboard akan tertutup.
+
+HTTP BACKEND:
+- POST /api/auth/register: membuat akun, data persisten pada data/accounts.json.
+- POST /api/auth/login: memverifikasi password dan memberikan sesi cookie HttpOnly.
+- GET /api/auth/me: melihat akun aktif (wajib login).
+- POST /api/auth/logout: mengakhiri sesi.
+- GET /api/books (dan endpoint anggota/peminjaman): memerlukan sesi dan menghasilkan HTTP 401 jika belum login.
+- GET /index.html: redirect ke Login jika belum login.
+
+CATATAN:
+- Jangan memasukkan password penting / akun pribadi ke aplikasi praktikum.
+- Password disimpan sebagai hash scrypt, bukan teks aslinya.
+- Akun tetap ada setelah restart server, tetapi perlu login lagi.
+- Data buku, anggota, dan peminjaman masih contoh dalam memori: reset saat server restart.
+- Ini adalah aplikasi kelas, belum aman untuk publik (belum ada RBAC, rate limiting, database hosting, dll.).
+- Kumpulan wireframe statis tetap tersedia di public/wireframes/.
+- Lihat PANDUAN-AUTH-MINGGU-10.md untuk detail tes dan pelaporan.
